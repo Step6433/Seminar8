@@ -1,3 +1,4 @@
+#include <chrono>
 #include <iostream>
 #include <utility>
 
@@ -215,7 +216,6 @@ int main() {
     */
 
     // Задача 4. Умножение матриц
-    /*
     int n;
     std::cout << "Введите порядок матриц (от 1 до " << maxMatrixSize << "): ";
     if (!(std::cin >> n) || n < 1 || n > maxMatrixSize) {
@@ -239,20 +239,32 @@ int main() {
         return 1;
     }
 
+    auto start = std::chrono::steady_clock::now();
     multiply(a, b, c, n);
+    auto finish = std::chrono::steady_clock::now();
+    double elapsed = std::chrono::duration<double, std::micro>(finish - start).count();
     std::cout << "Обычная версия:\n";
     printMatrix(c, n);
+    std::cout << "Время до улучшения: " << elapsed << " мкс\n";
 
+    start = std::chrono::steady_clock::now();
     multiplyLocal(a, b, c, n);
+    finish = std::chrono::steady_clock::now();
+    elapsed = std::chrono::duration<double, std::micro>(finish - start).count();
     std::cout << "Версия с локальной суммой:\n";
     printMatrix(c, n);
+    std::cout << "Время после добавления локальной суммы: " << elapsed << " мкс\n";
 
+    start = std::chrono::steady_clock::now();
     multiplyOptimized(a, b, c, n);
+    finish = std::chrono::steady_clock::now();
+    elapsed = std::chrono::duration<double, std::micro>(finish - start).count();
     std::cout << "Оптимизированная версия:\n";
     printMatrix(c, n);
-    */
+    std::cout << "Время после улучшения: " << elapsed << " мкс\n";
 
     // Задача 5. Длина двоичной записи
+    /*
     long long number;
     std::cout << "Введите целое положительное число: ";
     if (!(std::cin >> number) || number <= 0) {
@@ -263,6 +275,7 @@ int main() {
     int bits = binary(number);
     std::cout << "Количество битов: " << bits << '\n';
     std::cout << "Количество делений: " << bits - 1 << '\n';
+    */
 
     return 0;
 }
